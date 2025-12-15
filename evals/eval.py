@@ -116,7 +116,7 @@ def evaluate_question(test_num: int):
 def get_answer(test: Test_Question):
     tests = load_tests()
     answer = answer_question(test.question)
-    print(f"Answer: {answer}")
+    # print(f"Answer: {answer}")
     return answer
 
 def evaluate_answer(answer: str, test: Test_Question):
@@ -149,7 +149,7 @@ def evaluate_answer(answer: str, test: Test_Question):
     ]
 
     judge_response = completion(model=model_name, messages=judge_messages, response_format=AnswerEvaluator)
-    print(f"Judge Response: {judge_response}")
+    # print(f"Judge Response: {judge_response}")
 
     return judge_response.choices[0].message.content
 
@@ -162,24 +162,24 @@ def evaluate_all_answers():
     return answer
 
 # Test for all questions retrieval system
-# evaluator = evaluate_retrieval_system()
-# print(f"Evaluator: {evaluator}")
-# for test, evaluator, progress in evaluate_retrieval_system():
-#     print(f"Test: {test.question}")
-#     print(f"Evaluator: {evaluator}")
-#     print(f"Progress: {progress}")
+evaluator = evaluate_retrieval_system()
+print(f"Evaluator: {evaluator}")
+for test, evaluator, progress in evaluate_retrieval_system():
+    print(f"Test: {test.question}")
+    print(f"Evaluator: {evaluator}")
+    print(f"Progress: {progress}")
 
 # Test for single question retrieval system
-question_evaluator, question = evaluate_question(43)
-print(f"Question Evaluator: {question_evaluator}")
+# question_evaluator, question = evaluate_question(43)
+# print(f"\nQuestion Evaluator: {question_evaluator}")
 
-#Getting question from the test and evaluating answer
-answer = get_answer(question)
-print(f"Answer: {answer}")
+# #Getting question from the test and evaluating answer
+# answer = get_answer(question)
+# print(f"\nAnswer: {answer}")
 
-#Evaluating answer
-answer_evaluator = evaluate_answer(answer, question)
-print(f"Answer Evaluator: {answer_evaluator}")
+# #Evaluating answer
+# answer_evaluator = evaluate_answer(answer, question)
+# print(f"\nAnswer Evaluator: {answer_evaluator}")
 
 
 
